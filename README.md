@@ -21,7 +21,8 @@ operator:
   handle:      sanjaiy003
   role:        Red Team Lead
   discipline:  Offensive Security · Adversary Emulation
-  ttps:        [Recon, Initial Access, Lateral Movement, PrivEsc, Persistence, Exfil-Sim]
+  ttps:        [Recon, Initial Access, Lateral Mvmt,
+                PrivEsc, Persistence, Exfil-Sim]
   terrain:     [Active Directory, Web Apps, APIs, Cloud, Networks]
   frameworks:  [MITRE ATT&CK, OWASP Top 10, PTES, NIST]
   philosophy:  "Break it in the lab, so nobody breaks it in prod."
@@ -74,7 +75,6 @@ operator:
 
 <img width="85%" src="https://streak-stats.demolab.com?user=sanjaiy003&hide_border=true&background=0d1117&ring=ff1f3d&fire=ff3352&currStreakLabel=ff3352&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=6b7682&stroke=30363d" />
 
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=sanjaiy003&bg_color=0d1117&color=c9d1d9&line=ff1f3d&point=ffffff&area=true&area_color=ff1f3d&hide_border=true&title_color=ff3352" />
 
 </div>
 
@@ -101,6 +101,6 @@ operator:
 <a href="#"><img src="https://img.shields.io/badge/Email-0d1117?style=for-the-badge&logo=protonmail&logoColor=ff3352" /></a>
 <a href="#"><img src="https://img.shields.io/badge/Blog-0d1117?style=for-the-badge&logo=hashnode&logoColor=ff3352" /></a>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:120608,100:ff1f3d&height=110&section=footer" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff1f3d,100:120608&height=110&section=footer" width="100%" />
 
 </div>
