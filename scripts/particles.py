@@ -123,14 +123,14 @@ def field():
         for d in w: grid[d['weekday'], wi] = d['contributionCount']
     # heightmap: smoothed contributions plus a low ridge so quiet years still read as terrain
     from PIL import Image as I
-    hm = np.asarray(I.fromarray(grid).resize((240, 64), I.BICUBIC), dtype=np.float32)
-    hm = blur(hm, 4)
+    hm = np.asarray(I.fromarray(np.log1p(grid)).resize((240, 64), I.BILINEAR), dtype=np.float32)
+    hm = blur(hm, 9)
     hm = np.clip(hm, 0, None); hm = hm / (hm.max() or 1)
     rng = np.random.default_rng(5)
     yy, xx = np.mgrid[0:64, 0:240].astype(np.float32)
-    ridge = .22 * np.exp(-((xx - 150) / 70) ** 2 - ((yy - 30) / 16) ** 2)
+    ridge = .42 * np.exp(-((xx - 140) / 62) ** 2 - ((yy - 30) / 18) ** 2) + .18 * np.exp(-((xx - 60) / 40) ** 2 - ((yy - 34) / 14) ** 2)
     noise = np.asarray(I.fromarray((rng.random((16, 60)) * 255).astype('uint8')).resize((240, 64), I.BICUBIC), dtype=np.float32) / 255
-    terrain = np.maximum(hm, ridge) + .05 * noise
+    terrain = np.maximum(hm, ridge) + .1 * noise * (.3 + np.maximum(hm, ridge))
     # sample particles, denser where the terrain is high
     n = 70000
     px = rng.random(n) * 239; pz = rng.random(n) * 63
