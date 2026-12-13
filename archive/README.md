@@ -4,6 +4,7 @@ Every earlier design, kept exactly as it shipped.
 
 | Edition | Style |
 |---|---|
+| [v12 Cat hero](./v12-cat-hero/README.md) | Ink cat whose shadow is a hooded hacker, monochrome sections |
 | [v11 Particle hero](./v11-particle-hero/README.md) | Silhouette hero with a 3D particle stream behind the hand |
 | [v10 Monochrome particles](./v10-mono-particles/README.md) | Particle banner, dithered portrait, live particle relief |
 | [v9 Anime dashboard](./v9-anime-dashboard/README.md) | Banner, about-me table, view counter, stats, 3D calendar, graph, tool grid |

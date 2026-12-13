@@ -1,63 +1,29 @@
-<p align="center">
-  <a href="https://sanjaiy003.github.io/sanjaiy003/"><img src="./mono/cat-hero.webp" width="100%" alt="An ink-sketched cat creeps across a page of printed type. Its shadow on the paper is a hooded hacker hunched over a laptop, red eyes glowing, code scrolling on the screen, glitching in red and cyan." /></a>
-  <br/><sub>Cat illustration by vooo.art.studio. Hacker shadow and animation added.</sub>
-</p>
+<p align="center"><img src="./rpg/title.svg" width="100%" alt="Title screen: SANJAIY ANBALAGAN, Class: Red Team Lead. A pixel-art hooded rogue stands over a night skyline. Press start."/></p>
 
-<h1 align="center">Hi 👋, I'm Sanjaiy</h1>
-
-<h3 align="center">Red Team Lead</h3>
-
-<h3 align="center"><samp>Break in. Write it up. Lock it down.</samp></h3>
-
-<p align="center">Testing organisations the way real attackers would, so they can fix it before anyone else finds it.</p>
-
----
-
-<h2 align="center">🚀 About Me</h2>
-
-<img align="right" src="./mono/portrait.png" width="250" alt="Pixel-dithered black and white portrait of a hooded operator with two glowing eye slits" />
-
-**Sanjaiy** here: red team lead and offensive security practitioner.
-
-I emulate real adversaries against organisations that ask for it: recon, phishing, **Active Directory** attacks, lateral movement, all the way to domain admin.
-
-Then comes the part that matters. I write every step down and work with the blue team to close each gap, until the same attack no longer works.
-
-Outside engagements I build websites and small tools, mostly in **Python**, **JavaScript**, **HTML** and **CSS**.
-
-One rule never changes: **authorized targets only**.
-
-<br clear="right"/>
-
----
-
-<h2 align="center">🤝 Connect</h2>
+<p align="center"><img src="./rpg/dialogue.svg" width="100%" alt="Dialogue box. Sanjaiy: Every network has a door that nobody is watching. I find it first, then help you lock it for good."/></p>
 
 <p align="center">
-  <a href="https://github.com/sanjaiy003"><img src="https://skillicons.dev/icons?i=github&theme=dark" height="44" alt="GitHub" /></a>
-  <a href="https://sanjaiy003.github.io/sanjaiy003/"><img src="https://skillicons.dev/icons?i=threejs&theme=dark" height="44" alt="3D breach site" /></a>
+  <img src="./rpg/player.svg" width="49%" alt="Player card: Sanjaiy, Red Team Lead, Offensive Security guild. Stats: recon, exploitation, lateral movement, evasion, reporting."/>
+  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/quests.svg" width="49%" alt="Quest log: main quest reach domain admin unseen, cleared; help the blue team lock it down, active. Side quests are my public repositories."/></a>
 </p>
 
-<h2 align="center">💻 Tech Stack</h2>
+<p align="center"><img src="./rpg/boss.svg" width="100%" alt="Boss battle: Sanjaiy fights a firewall monster. Recon, Phantom Phish, privilege escalation, the firewall faints, domain admin obtained, the report levels up the blue team."/></p>
+
+<p align="center"><img src="./rpg/skilltree.svg" width="100%" alt="Skill tree: recon, phishing and web exploits, initial access, privilege escalation, lateral movement and persistence, domain admin. All unlocked."/></p>
+
+<p align="center"><img src="./rpg/inventory.svg" width="100%" alt="Inventory: Metasploit, Burp Suite, Nmap, BloodHound, Wireshark, Kali Linux, Python, JavaScript, HTML and CSS, Bash."/></p>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,js,html,css,bash,powershell,linux,git,github,docker,vscode,nodejs,mysql,go&perline=11&theme=dark" alt="Python, JavaScript, HTML, CSS, Bash, PowerShell, Linux, Git, GitHub, Docker, VS Code, Node.js, MySQL, Go" />
+  <img src="./rpg/stats.svg" width="49%" alt="Battle record: level and XP from this year's contributions, commits, pull requests, public repos, stars, streaks and top languages. Updated daily."/>
+  <img src="./rpg/achievements.svg" width="49%" alt="Achievements unlocked from real GitHub stats, with progress on locked ones."/>
 </p>
 
-<h2 align="center">📊 GitHub Stats</h2>
+<p align="center"><img src="./rpg/map.svg" width="100%" alt="World map: this year's contribution calendar drawn as pixel tiles."/></p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=sanjaiy003&hide_border=true&background=161B22&ring=8B949E&fire=EDEDED&currStreakLabel=EDEDED&sideLabels=8B949E&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=6E7681&stroke=30363D" alt="GitHub streak: total contributions, current streak, longest streak" />
+  <a href="https://github.com/sanjaiy003/Sanjaiy-portfolio"><img src="./rpg/btn-portfolio.svg" width="31%" alt="Portfolio"/></a>
+  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/btn-repos.svg" width="31%" alt="All quests"/></a>
+  <a href="https://github.com/sanjaiy003"><img src="./rpg/btn-follow.svg" width="31%" alt="Join party"/></a>
 </p>
 
-<p align="center">
-  <img src="./mono/field.webp" width="100%" alt="A rotating 3D mountain of white particles shaped by this year's contributions, with readouts: contributions, lifetime, commits, public repos, streaks, language shares and a 60-day histogram. Redrawn daily." />
-</p>
-
-<h2 align="center">📈 Activity Graph</h2>
-
-<p align="center"><img src="./mono/graph.svg" width="100%" alt="Line graph of contributions over the last 31 days" /></p>
-
----
-
-<p align="center"><sub><a href="./archive/README.md">Past editions</a></sub></p>
+<p align="center"><img src="./rpg/footer.svg" width="100%" alt="Thanks for playing. Continue? Yes. Progress saved."/></p>
