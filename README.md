@@ -4,12 +4,12 @@
 
 <p align="center">
   <img src="./rpg/player.svg" width="49%" alt="Player card: Sanjaiy, Red Team Lead, Offensive Security guild. Stats: recon, exploitation, lateral movement, evasion, reporting."/>
-  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/quests.svg" width="49%" alt="Quest log: main quest reach domain admin unseen, cleared; help the blue team lock it down, active. Side quests are my public repositories."/></a>
+  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/quests.svg" width="49%" alt="Quest log: main quest reach domain admin unseen, cleared; help the blue team lock it down, active. Side quests: nil (active: wipe drives so nothing comes back), then my other public repositories."/></a>
 </p>
 
 <p align="center"><img src="./rpg/boss.svg" width="100%" alt="Boss battle: Sanjaiy fights a firewall monster. Recon, Phantom Phish, privilege escalation, the firewall faints, domain admin obtained, the report levels up the blue team."/></p>
 
-<p align="center"><img src="./rpg/skilltree.svg" width="100%" alt="Skill tree: recon, phishing and web exploits, initial access, privilege escalation, lateral movement and persistence, domain admin. All unlocked."/></p>
+<p align="center"><img src="./rpg/skilltree.svg" width="100%" alt="Skill tree with three branches. Recon: OSINT, port scanning, web enumeration, attack surface map. Offense: phishing, exploitation, privilege escalation, domain admin. Tradecraft: evasion, lateral movement, persistence, the report. A cursor moves between skills and a tooltip describes each one."/></p>
 
 <p align="center"><img src="./rpg/inventory.svg" width="100%" alt="Inventory: Metasploit, Burp Suite, Nmap, BloodHound, Wireshark, Kali Linux, Python, JavaScript, HTML and CSS, Bash."/></p>
 
