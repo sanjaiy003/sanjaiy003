@@ -23,7 +23,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
 #hero.on{transform:translateY(-50%)}
 #hero h1{font-family:Syne;font-weight:800;font-size:clamp(30px,8.6vw,150px);line-height:.86;letter-spacing:-.035em;text-transform:uppercase}
 #hero h1 span{display:block;-webkit-text-stroke:1.5px var(--white);color:transparent}
-#hero p{font-family:Syne;font-weight:500;font-size:clamp(16px,1.6vw,22px);margin-top:26px;color:var(--white)}
+#hero p{max-width:none;font-family:Syne;font-weight:500;font-size:clamp(16px,1.6vw,22px);margin-top:26px;color:var(--white)}
 #hint{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--steel);z-index:2;transition:opacity .4s}
 #hint i{display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--red),transparent);animation:drip 1.6s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
