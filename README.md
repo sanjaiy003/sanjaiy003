@@ -1,5 +1,6 @@
 <p align="center">
-  <a href="https://sanjaiy003.github.io/sanjaiy003/"><img src="./mono/hero.webp" width="100%" alt="A dark silhouette with glowing white eyes and starlit hair reaches out a hand. A stream of particles in white, gold, pink and blue spirals through space in 3D, passing behind the hand and across the whole banner." /></a>
+  <a href="https://sanjaiy003.github.io/sanjaiy003/"><img src="./mono/cat-hero.webp" width="100%" alt="An ink-sketched cat creeps across a page of printed type. Its shadow on the paper is a hooded hacker hunched over a laptop, red eyes glowing, code scrolling on the screen, glitching in red and cyan." /></a>
+  <br/><sub>Cat illustration by vooo.art.studio. Hacker shadow and animation added.</sub>
 </p>
 
 <h1 align="center">Hi 👋, I'm Sanjaiy</h1>
