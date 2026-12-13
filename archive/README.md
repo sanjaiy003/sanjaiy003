@@ -4,6 +4,7 @@ Every earlier design, kept exactly as it shipped.
 
 | Edition | Style |
 |---|---|
+| [v9 Anime dashboard](./v9-anime-dashboard/README.md) | Banner, about-me table, view counter, stats, 3D calendar, graph, tool grid |
 | [v8 ASCII printout](./v8-ascii-printout/README.md) | Dot-matrix printout with a rotating ASCII globe and live activity page |
 | [v7 RPG+](./v7-rpg-plus/README.md) | RPG with living title, dialogue box, boss battle and skill tree |
 | [v6 3D breach](./v6-3d/README.md) | Scroll-driven 3D website with a filmed hero |

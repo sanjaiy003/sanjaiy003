@@ -1,58 +1,62 @@
 <p align="center">
-  <img src="./anime/banner.png" width="100%" alt="A hooded operator with glowing red eyes in front of a red brush-stroke circle." />
+  <img src="./mono/banner.webp" width="100%" alt="A sphere of 26,000 white particles, the target network, breaks apart into a stream of dots that pours into a terminal window called BREACH.EXE: scope signed, recon ok, foothold ok, privesc ok, domain admin." />
 </p>
 
-<h2 align="center">🗡️ Hi, I'm <a href="https://github.com/sanjaiy003">Sanjaiy</a>!</h2>
+<h1 align="center">Hi 👋, I'm Sanjaiy</h1>
 
-<p align="center">
-  <a href="https://github.com/sanjaiy003"><img src="https://cdn.simpleicons.org/github/FF3D51" height="22" alt="GitHub" /></a>&nbsp;&nbsp;
-  <a href="https://github.com/sanjaiy003/Sanjaiy-portfolio"><img src="https://cdn.simpleicons.org/googlechrome/FF3D51" height="22" alt="Portfolio" /></a>&nbsp;&nbsp;
-  <a href="https://sanjaiy003.github.io/sanjaiy003/"><img src="https://cdn.simpleicons.org/threedotjs/FF3D51" height="22" alt="3D site" /></a>
-</p>
+<h3 align="center">Red Team Lead</h3>
+
+<h3 align="center"><samp>Break in. Write it up. Lock it down.</samp></h3>
+
+<p align="center">Testing organisations the way real attackers would, so they can fix it before anyone else finds it.</p>
 
 ---
 
-### About me
+<h2 align="center">🚀 About Me</h2>
 
-<img align="right" src="./anime/mascot.svg" width="150" alt="Pixel-art hooded rogue, bobbing" />
+<img align="right" src="./mono/portrait.png" width="250" alt="Pixel-dithered black and white portrait of a hooded operator with two glowing eye slits" />
 
-| 🛡️ **Red Team Lead** • Offensive Security |
-|:--|
-| 🎯 **Focus:** Adversary emulation |
-| 🗺️ **Terrain:** Active Directory • Web apps • Cloud • People |
-| 🐧 **Environment:** Kali Linux |
-| 🔨 **Currently building:** Websites and security tooling |
-| ❤️ **Love to:** Break in • Write it up • Help fix it |
-| 💻 **Languages:** Python • JavaScript • HTML • CSS • Bash |
-| 📜 **Rule #1:** Authorized targets only |
+**Sanjaiy** here: red team lead and offensive security practitioner.
 
----
+I emulate real adversaries against organisations that ask for it: recon, phishing, **Active Directory** attacks, lateral movement, all the way to domain admin.
 
-<img align="right" src="./anime/operator.png" height="430" alt="Original anime-style hooded operator holding a short blade, red eyes glowing" />
+Then comes the part that matters. I write every step down and work with the blue team to close each gap, until the same attack no longer works.
 
-<p align="center">
-  <img src="https://count.getloli.com/@sanjaiy003?name=sanjaiy003&theme=moebooru&padding=6&offset=0&align=top&scale=1&pixelated=1&darkmode=auto" alt="Profile views" /><br/>
-  <img src="https://github-readme-stats.vercel.app/api?username=sanjaiy003&show_icons=true&hide_border=true&bg_color=0D1117&title_color=FF3D51&icon_color=FF3D51&text_color=C9D1D9&ring_color=FF3D51&rank_icon=github&custom_title=Sanjaiy%27s%20GitHub%20Stats" alt="GitHub stats" /><br/>
-  <img src="https://streak-stats.demolab.com?user=sanjaiy003&hide_border=true&background=0D1117&ring=FF3D51&fire=FF3D51&currStreakLabel=FF3D51&sideLabels=C9D1D9&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=8B949E&stroke=30363D" alt="GitHub streak" />
-</p>
+Outside engagements I build websites and small tools, mostly in **Python**, **JavaScript**, **HTML** and **CSS**.
+
+One rule never changes: **authorized targets only**.
 
 <br clear="right"/>
 
+---
+
+<h2 align="center">🤝 Connect</h2>
+
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sanjaiy003&layout=compact&hide_border=true&bg_color=0D1117&title_color=FF3D51&text_color=C9D1D9&langs_count=6" height="200" alt="Most used languages" />
-  <img src="./anime/isometric.svg" height="200" alt="3D isometric calendar of this year's contributions, with streaks and averages" />
+  <a href="https://github.com/sanjaiy003"><img src="https://skillicons.dev/icons?i=github&theme=dark" height="44" alt="GitHub" /></a>
+  <a href="https://sanjaiy003.github.io/sanjaiy003/"><img src="https://skillicons.dev/icons?i=threejs&theme=dark" height="44" alt="3D breach site" /></a>
 </p>
 
-<p align="center"><img src="./anime/graph.svg" width="100%" alt="Line graph of contributions over the last 31 days" /></p>
+<h2 align="center">💻 Tech Stack</h2>
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,js,html,css,bash,powershell,linux,git,github,docker,vscode,nodejs,mysql,go&perline=11&theme=dark" alt="Python, JavaScript, HTML, CSS, Bash, PowerShell, Linux, Git, GitHub, Docker, VS Code, Node.js, MySQL, Go" />
+</p>
+
+<h2 align="center">📊 GitHub Stats</h2>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=sanjaiy003&hide_border=true&background=161B22&ring=8B949E&fire=EDEDED&currStreakLabel=EDEDED&sideLabels=8B949E&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=6E7681&stroke=30363D" alt="GitHub streak: total contributions, current streak, longest streak" />
+</p>
+
+<p align="center">
+  <img src="./mono/field.webp" width="100%" alt="A rotating 3D mountain of white particles shaped by this year's contributions, with readouts: contributions, lifetime, commits, public repos, streaks, language shares and a 60-day histogram. Redrawn daily." />
+</p>
+
+<h2 align="center">📈 Activity Graph</h2>
+
+<p align="center"><img src="./mono/graph.svg" width="100%" alt="Line graph of contributions over the last 31 days" /></p>
 
 ---
 
-<h3 align="center">⚔️ Languages • Frameworks • Tools ⚔️</h3>
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,js,html,css,bash,powershell,linux,git,github,docker,vscode,nodejs,mysql,go&perline=7&theme=dark" alt="Python, JavaScript, HTML, CSS, Bash, PowerShell, Linux, Git, GitHub, Docker, VS Code, Node.js, MySQL, Go" />
-</p>
-
----
-
-<p align="center"><sub>Made with ❤️ by <a href="https://github.com/sanjaiy003">Sanjaiy</a> • <a href="./archive/README.md">Past editions</a></sub></p>
+<p align="center"><sub><a href="./archive/README.md">Past editions</a></sub></p>
