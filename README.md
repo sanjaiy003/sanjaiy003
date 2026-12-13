@@ -1,9 +1,15 @@
 <p align="center"><img src="./rpg/title.svg" width="100%" alt="Title screen: SANJAIY ANBALAGAN, Class: Red Team Lead. A pixel-art hooded rogue stands over a night skyline. Press start."/></p>
 
+<p align="center"><img src="./rpg/dialogue.svg" width="100%" alt="Dialogue box. Sanjaiy: Every network has a door that nobody is watching. I find it first, then help you lock it for good."/></p>
+
 <p align="center">
   <img src="./rpg/player.svg" width="49%" alt="Player card: Sanjaiy, Red Team Lead, Offensive Security guild. Stats: recon, exploitation, lateral movement, evasion, reporting."/>
   <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/quests.svg" width="49%" alt="Quest log: main quest reach domain admin unseen, cleared; help the blue team lock it down, active. Side quests are my public repositories."/></a>
 </p>
+
+<p align="center"><img src="./rpg/boss.svg" width="100%" alt="Boss battle: Sanjaiy fights a firewall monster. Recon, Phantom Phish, privilege escalation, the firewall faints, domain admin obtained, the report levels up the blue team."/></p>
+
+<p align="center"><img src="./rpg/skilltree.svg" width="100%" alt="Skill tree: recon, phishing and web exploits, initial access, privilege escalation, lateral movement and persistence, domain admin. All unlocked."/></p>
 
 <p align="center"><img src="./rpg/inventory.svg" width="100%" alt="Inventory: Metasploit, Burp Suite, Nmap, BloodHound, Wireshark, Kali Linux, Python, JavaScript, HTML and CSS, Bash."/></p>
 

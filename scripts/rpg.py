@@ -56,3 +56,27 @@ def sprite(rows,x,y,px,pal=PAL,cls=''):
         for i,ch in enumerate(row):
             if ch!='.': o+=f'<rect x="{x+i*px}" y="{y+j*px}" width="{px}" height="{px}" fill="{pal[ch]}"/>'
     return o+'</g>'
+
+# walk frame: legs swapped
+HERO_WALK=HERO[:12]+["...kcck..kcck...",
+                     "..kcck....kcck..",
+                     "..kkkk....kkkk..",
+                     "................"]
+# firewall monster (original sprite)
+BOSS_PAL={'k':'#07040A','r':'#B3261E','R':'#E0452B','o':'#F28C38','w':'#F1E4CC','e':'#FF3D51','t':'#F1E4CC','m':'#3A0C10'}
+BOSS=["................",
+      ".kkkkkkkkkkkkkk.",
+      ".krrRrrkrrRrrrk.",
+      ".kkkkkkkkkkkkkk.",
+      ".kRrrkrrRrrkrRk.",
+      ".kwwwkkrrkkwwwk.",
+      ".kwekwkRrkwekwk.",
+      ".kwwwkrrrkwwwrk.",
+      ".kkkkkkkkkkkkkk.",
+      ".krmtmtmtmtmtrk.",
+      ".krmmmmmmmmmmrk.",
+      ".krtmtmtmtmtmrk.",
+      ".kkkkkkkkkkkkkk.",
+      ".korrkoRrkorrok.",
+      ".kkkkkkkkkkkkkk.",
+      "................"]

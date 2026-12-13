@@ -3,42 +3,6 @@ from rpg import *
 OUT=os.path.join(HERE,'..','rpg'); os.makedirs(OUT,exist_ok=True)
 def save(name,s): open(os.path.join(OUT,name),'w').write(s)
 R=random.Random(4)
-# ---------- TITLE SCREEN ----------
-W,H=1000,340
-b=[f'<rect width="{W}" height="{H}" fill="{C["ink"]}"/>']
-bands=['#0B0612','#120818','#1A0A1E','#240C22','#2F0E24','#3B1026']
-for i,c in enumerate(bands): b.append(f'<rect x="0" y="{i*40}" width="{W}" height="{H-i*40}" fill="{c}"/>')
-for i in range(90):
-    x,y=R.randrange(0,W,4),R.randrange(0,200,4); s=R.choice([2,2,2,4])
-    b.append(f'<rect x="{x}" y="{y}" width="{s}" height="{s}" fill="#F1E4CC" class="tw" style="animation-delay:{R.uniform(0,3):.1f}s;opacity:{R.uniform(.3,1):.1f}"/>')
-# pixel moon
-for j,row in enumerate(["..XXXX..",".XXXXXX.","XXcXXXXX","XXXXXcXX","XXXXXXXX","XcXXXXXX",".XXXXcX.","..XXXX.."]):
-    for i,ch in enumerate(row):
-        if ch!='.': b.append(f'<rect x="{840+i*8}" y="{40+j*8}" width="8" height="8" fill="{"#F6E7C1" if ch=="X" else "#D8C79E"}"/>')
-# skyline: server towers
-x=0
-while x<W:
-    w=R.choice([48,64,80,96]); h=R.choice([90,120,150,180,110])
-    if 380<x<620: h=min(h,90)
-    b.append(f'<rect x="{x}" y="{H-h}" width="{w}" height="{h}" fill="#0C0610"/>')
-    for yy in range(H-h+12,H-8,16):
-        for xx in range(x+8,x+w-8,16):
-            if R.random()<.22: b.append(f'<rect x="{xx}" y="{yy}" width="6" height="4" fill="{R.choice([C["red"],"#F6C453","#5BD69B"])}" class="led" style="animation-delay:{R.uniform(0,2):.1f}s"/>')
-    x+=w+R.choice([0,8,16])
-b.append(f'<rect x="0" y="{H-12}" width="{W}" height="12" fill="#05030A"/>')
-# hero on central low roof
-b.append(f'<g class="bob">{sprite(HERO,436,H-90-160,10)}</g>')
-# title
-def shadow_text(x,y,t,size,cls='',anchor='middle'):
-    return (f'<text x="{x+4}" y="{y+4}" text-anchor="{anchor}" font-size="{size}" class="h" style="fill:{C["ink"]}">{t}</text>'
-            f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" class="h {cls}">{t}</text>')
-b.append(shadow_text(250,100,'SANJAIY',58,'gold'))
-b.append(shadow_text(250,146,'ANBALAGAN',34))
-b.append(f'<text x="250" y="182" text-anchor="middle" font-size="18" class="dim">Class: Red Team Lead</text>')
-b.append(f'<text x="760" y="200" text-anchor="middle" font-size="22" class="h blink">► PRESS START</text>')
-b.append(f'<text x="760" y="228" text-anchor="middle" font-size="14" class="dim">1 PLAYER  •  AUTHORIZED TARGETS ONLY</text>')
-css=".tw{animation:tw 2.4s steps(2) infinite}@keyframes tw{50%{opacity:.15}}.led{animation:tw 1.7s steps(2) infinite}.bob{animation:bob 1s steps(2) infinite}@keyframes bob{50%{transform:translateY(-4px)}}"
-save('title.svg',svg(W,H,''.join(b),css))
 # ---------- PLAYER CARD ----------
 W,H=490,420
 b=[window(4,12,W-8,H-16,'PLAYER')]
@@ -110,4 +74,5 @@ b.append(f'<text x="500" y="96" text-anchor="middle" font-size="20">Continue?</t
 b.append(f'<text x="452" y="126" text-anchor="middle" font-size="20" class="b"><tspan class="blink red">►</tspan> YES</text><text x="560" y="126" text-anchor="middle" font-size="20" class="dim">NO</text>')
 b.append(f'<text x="976" y="138" text-anchor="end" font-size="12" class="dim">Progress saved.</text>')
 save('footer.svg',svg(W,H,''.join(b)))
+import extras  # title screen, dialogue, boss battle, skill tree
 print('ok')
