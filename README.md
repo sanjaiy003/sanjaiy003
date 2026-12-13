@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://sanjaiy003.github.io/sanjaiy003/">
-    <img src="./breach.webp" width="100%" alt="Fly-through of a 3D breach: from orbit over a glowing network planet, through a hexagon firewall that shatters, along a red attack path node by node, to a crystal crown, then everything turns blue. Sanjaiy Anbalagan, red team lead." />
-  </a>
+  <img src="./archive/v2-blueprint/sheets/sheet-1-plan.svg" width="100%" alt="Blueprint of a fictional office. A red route runs from the street, through the lobby, office and IT closet, to the domain controller in the server room. Title block: Sanjaiy Anbalagan, red team lead. I break into organisations, with permission, so attackers can't." />
 </p>
 
 <p align="center">
-  <a href="https://sanjaiy003.github.io/sanjaiy003/"><img src="./docs/btn-enter.svg" height="60" alt="Enter the breach: 3D site, scroll to play" /></a>
-  &nbsp;
-  <a href="./archive/README.md"><img src="./docs/btn-archive.svg" height="60" alt="Past editions: five earlier designs" /></a>
+  <img src="./archive/v2-blueprint/sheets/sheet-2-method.svg" width="100%" alt="How an engagement runs: 1 Scope, 2 Get in, 3 Move, 4 Prove, 5 Fix, marked as the part that matters." />
+</p>
+
+<p align="center">
+  <img src="./archive/v2-blueprint/sheets/sheet-3-kit.svg" width="100%" alt="Kit schedule of offensive tools." />
 </p>
