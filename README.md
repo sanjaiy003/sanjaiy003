@@ -5,9 +5,9 @@
 <h2 align="center">🗡️ Hi, I'm <a href="https://github.com/sanjaiy003">Sanjaiy</a>!</h2>
 
 <p align="center">
-  <a href="https://github.com/sanjaiy003"><img src="https://cdn.simpleicons.org/github/white" height="22" alt="GitHub" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/sanjaiy003"><img src="https://cdn.simpleicons.org/github/FF3D51" height="22" alt="GitHub" /></a>&nbsp;&nbsp;
   <a href="https://github.com/sanjaiy003/Sanjaiy-portfolio"><img src="https://cdn.simpleicons.org/googlechrome/FF3D51" height="22" alt="Portfolio" /></a>&nbsp;&nbsp;
-  <a href="https://sanjaiy003.github.io/sanjaiy003/"><img src="https://cdn.simpleicons.org/threedotjs/white" height="22" alt="3D site" /></a>
+  <a href="https://sanjaiy003.github.io/sanjaiy003/"><img src="https://cdn.simpleicons.org/threedotjs/FF3D51" height="22" alt="3D site" /></a>
 </p>
 
 ---
@@ -28,7 +28,7 @@
 
 ---
 
-<img align="right" src="./anime/operator.png" height="520" alt="Original anime-style hooded operator holding a short blade, red eyes glowing" />
+<img align="right" src="./anime/operator.png" height="430" alt="Original anime-style hooded operator holding a short blade, red eyes glowing" />
 
 <p align="center">
   <img src="https://count.getloli.com/@sanjaiy003?name=sanjaiy003&theme=moebooru&padding=6&offset=0&align=top&scale=1&pixelated=1&darkmode=auto" alt="Profile views" /><br/>
