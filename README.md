@@ -15,9 +15,9 @@
 <p align="center"><img src="./rpg/map.svg" width="100%" alt="World map: this year's contribution calendar drawn as pixel tiles."/></p>
 
 <p align="center">
-  <a href="https://github.com/sanjaiy003/Sanjaiy-portfolio"><img src="./rpg/btn-portfolio.svg" alt="Portfolio"/></a>
-  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/btn-repos.svg" alt="All quests"/></a>
-  <a href="https://github.com/sanjaiy003"><img src="./rpg/btn-follow.svg" alt="Join party"/></a>
+  <a href="https://github.com/sanjaiy003/Sanjaiy-portfolio"><img src="./rpg/btn-portfolio.svg" width="31%" alt="Portfolio"/></a>
+  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/btn-repos.svg" width="31%" alt="All quests"/></a>
+  <a href="https://github.com/sanjaiy003"><img src="./rpg/btn-follow.svg" width="31%" alt="Join party"/></a>
 </p>
 
 <p align="center"><img src="./rpg/footer.svg" width="100%" alt="Thanks for playing. Continue? Yes. Progress saved."/></p>
