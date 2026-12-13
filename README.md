@@ -1,11 +1,9 @@
 <p align="center">
-  <img src="./sheets/sheet-1-plan.svg" width="100%" alt="Blueprint of a fictional office. A red route runs from the street, through the lobby, office and IT closet, to the domain controller in the server room. Title block: Sanjaiy Anbalagan, red team lead. I break into organisations, with permission, so attackers can't." />
+  <img src="./manga/cover.svg" width="100%" alt="Manga chapter cover, Chapter 3. Speed lines burst behind the title SANJAIY ANBALAGAN. Caption: Red team lead. I break in, with permission, so the real attackers can't. On the right, a close-up of an operator's eye opens to reveal a red iris, with the katakana for red team and rumbling sound effects." />
 </p>
 
 <p align="center">
-  <img src="./sheets/sheet-2-method.svg" width="100%" alt="How an engagement runs: 1 Scope, 2 Get in, 3 Move, 4 Prove, 5 Fix, marked as the part that matters." />
+  <img src="./manga/page.svg" width="100%" alt="Manga page. 03:00, the target is asleep. A terminal shows recon and a phishing email: their firewall is solid... A red padlock clicks open: ...but their people are not. Side project: nil wipes drives, phones and laptops so nothing comes back. Then I walk the blue team through every step, and we lock it for real. To be continued." />
 </p>
 
-<p align="center">
-  <a href="https://github.com/sanjaiy003/nil"><img src="./sheets/sheet-3-kit.svg" width="100%" alt="Kit schedule of offensive tools, and Detail A: nil, an open-source tool that wipes drives, phones and laptops so nothing comes back." /></a>
-</p>
+<p align="center"><a href="https://github.com/sanjaiy003/nil">nil</a>, the drive wiper from the panel</p>
