@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjaiy Anbalagan · Red team lead</title>
+<meta name="description" content="Scroll through a breach: from orbit, through the perimeter, across the network, to the crown. Sanjaiy Anbalagan, red team lead.">
+<style>
+@font-face{font-family:Syne;font-weight:800;src:url(fonts/syne-latin-800-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Syne;font-weight:500;src:url(fonts/syne-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter Tight;font-weight:400;src:url(fonts/inter-tight-latin-400-normal.woff2) format('woff2');font-display:swap}
+:root{--red:#FF2D3F;--ink:#04050A;--white:#EEF0F6;--steel:#8C97B3}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--ink);color:var(--white);font-family:'Inter Tight',system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#track{height:900vh;position:relative;z-index:1;pointer-events:none}
+.stage{position:fixed;left:6vw;bottom:12vh;max-width:min(560px,86vw);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;z-index:2;pointer-events:none}
+.stage.on{opacity:1;transform:none}
+.stage .k{font-family:Syne;font-weight:500;font-size:15px;color:var(--red);margin-bottom:14px;letter-spacing:.02em}
+.stage h2{font-family:Syne;font-weight:800;font-size:clamp(34px,5.2vw,72px);line-height:.98;letter-spacing:-.02em}
+.stage p{font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:#C6CBDA;margin-top:18px;max-width:46ch}
+#hero{left:0;right:0;bottom:auto;top:50%;transform:translateY(-50%);max-width:none;text-align:center}
+#hero.on{transform:translateY(-50%)}
+#hero h1{font-family:Syne;font-weight:800;font-size:clamp(30px,8.6vw,150px);line-height:.86;letter-spacing:-.035em;text-transform:uppercase}
+#hero h1 span{display:block;-webkit-text-stroke:1.5px var(--white);color:transparent}
+#hero p{font-family:Syne;font-weight:500;font-size:clamp(16px,1.6vw,22px);margin-top:26px;color:var(--white)}
+#hint{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--steel);z-index:2;transition:opacity .4s}
+#hint i{display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--red),transparent);animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#hud{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:14px}
+#hud div{width:8px;height:8px;border:1px solid var(--steel);border-radius:50%;transition:.3s}
+#hud div.on{background:var(--red);border-color:var(--red);box-shadow:0 0 12px var(--red)}
+#end{left:0;right:0;bottom:auto;top:50%;transform:translateY(-50%);max-width:none;text-align:center}
+#end.on{transform:translateY(-50%);pointer-events:auto}
+#end h2{font-size:clamp(40px,7vw,110px)}
+#end nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+#end a{font-family:Syne;font-weight:500;font-size:16px;color:var(--white);text-decoration:none;padding:14px 22px;border:1px solid rgba(238,240,246,.35);border-radius:999px;transition:.25s}
+#end a:hover,#end a:focus-visible{background:var(--white);color:var(--ink);outline:none}
+#end a.primary{background:var(--red);border-color:var(--red)}
+#end a.primary:hover{background:var(--white);border-color:var(--white)}
+.film #hint,.film #hud{display:none}.film .stage{transition:none}
+@media (max-width:700px){.stage{bottom:8vh}#hud{right:14px}}
+@media (prefers-reduced-motion:reduce){.stage{transition:none}#hint i{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="track"></div>
+
+<section class="stage" id="hero" data-from="0" data-to=".11">
+  <h1>Sanjaiy<span>Anbalagan</span></h1>
+  <p>Red team lead</p>
+</section>
+<section class="stage" data-from=".15" data-to=".30">
+  <div class="k">Stage 1 · The perimeter</div>
+  <h2>Every wall has one weak tile.</h2>
+  <p>I map the attack surface the way a real adversary would: exposed services, forgotten subdomains, the inbox that trusts too easily.</p>
+</section>
+<section class="stage" data-from=".36" data-to=".52">
+  <div class="k">Stage 2 · Inside</div>
+  <h2>One foothold becomes a path.</h2>
+  <p>Escalate privileges, move sideways through trust nobody audits, stay quiet enough that the alarms never ring.</p>
+</section>
+<section class="stage" data-from=".56" data-to=".70">
+  <div class="k">Stage 3 · The crown</div>
+  <h2>Domain admin. Before breakfast.</h2>
+  <p>The objective is reached and every step is evidenced, so nothing is left to opinion.</p>
+</section>
+<section class="stage" data-from=".74" data-to=".86">
+  <div class="k">Stage 4 · The point</div>
+  <h2>Then the lights turn blue.</h2>
+  <p>I walk the defenders through the whole route and help close each gap, until the same attack no longer works.</p>
+</section>
+<section class="stage" id="end" data-from=".91" data-to="1.01">
+  <h2>Breach me before they do.</h2>
+  <nav>
+    <a class="primary" href="https://github.com/sanjaiy003">GitHub profile</a>
+    <a href="https://github.com/sanjaiy003?tab=repositories">Projects</a>
+    <a href="https://github.com/sanjaiy003/sanjaiy003/tree/main/archive">Past editions</a>
+  </nav>
+</section>
+
+<div id="hint">Scroll to breach<i></i></div>
+<div id="hud"><div></div><div></div><div></div><div></div><div></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const FILM = new URLSearchParams(location.search).has('film');
+if (FILM) document.body.classList.add('film');
+const RED = new THREE.Color('#FF2D3F'), BLUE = new THREE.Color('#5FB8FF'), WHITE = new THREE.Color('#EEF0F6');
+const small = innerWidth < 700;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: FILM });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0x000000);
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x010103);
+scene.fog = new THREE.FogExp2(0x010103, 0.0055);
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 2000);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 1.1, 0.5, 0.2);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// soft round sprite for points
+const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#fff'); r.addColorStop(.25, 'rgba(255,255,255,.85)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const rand = (a, b) => a + Math.random() * (b - a);
+
+// ---------- stars
+{ const n = small ? 1800 : 4000, p = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(rand(300, 900)); p.set([v.x, v.y, v.z - 200], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 2.2, map: dot, transparent: true, depthWrite: false, color: '#9AA6C8', fog: false }))); }
+
+// ---------- stage 0: the planet-network (target organisation seen from orbit)
+const planet = new THREE.Group(); planet.position.set(0, 0, 0); scene.add(planet);
+const ico = new THREE.IcosahedronGeometry(38, 5);
+const wire = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(38, 3)),
+  new THREE.LineBasicMaterial({ color: '#3B4462', transparent: true, opacity: .35 }));
+planet.add(wire);
+planet.add(new THREE.Mesh(new THREE.SphereGeometry(37.4, 64, 64), new THREE.MeshBasicMaterial({ color: '#06070D' })));
+const pv = ico.attributes.position, cityN = pv.count, cityPos = new Float32Array(cityN * 3), cityCol = new Float32Array(cityN * 3);
+for (let i = 0; i < cityN; i++) { cityPos.set([pv.getX(i), pv.getY(i), pv.getZ(i)], i * 3);
+  const c = Math.random() < .08 ? RED : new THREE.Color('#7E8AB0'); cityCol.set([c.r, c.g, c.b], i * 3); }
+const cityG = new THREE.BufferGeometry(); cityG.setAttribute('position', new THREE.BufferAttribute(cityPos, 3)); cityG.setAttribute('color', new THREE.BufferAttribute(cityCol, 3));
+const cityMat = new THREE.PointsMaterial({ size: 1.5, map: dot, vertexColors: true, transparent: true, depthWrite: false });
+planet.add(new THREE.Points(cityG, cityMat));
+// orbit ring
+const ring = new THREE.Mesh(new THREE.TorusGeometry(56, .12, 8, 200), new THREE.MeshBasicMaterial({ color: RED }));
+ring.rotation.x = Math.PI / 2.3; planet.add(ring);
+
+// ---------- stage 1: the perimeter wall of hex tiles
+const WALL_Z = -140, hexR = 3.2;
+const hexGeo = new THREE.CylinderGeometry(hexR, hexR, .6, 6); hexGeo.rotateX(Math.PI / 2);
+const hexEdge = new THREE.EdgesGeometry(hexGeo);
+const tiles = [];
+const wall = new THREE.Group(); wall.position.z = WALL_Z; scene.add(wall);
+const hexMat = new THREE.MeshBasicMaterial({ color: '#0B0E1A', transparent: true, opacity: .92 });
+const cols = 15, rows = 11;
+for (let q = -cols; q <= cols; q++) for (let r = -rows; r <= rows; r++) {
+  const x = q * hexR * 1.75, y = r * hexR * 1.52 + (q & 1) * hexR * .76;
+  if (Math.hypot(x, y) > 52) continue;
+  const m = new THREE.Mesh(hexGeo, hexMat);
+  const weak = Math.abs(q) <= 1 && Math.abs(r) <= 1;
+  const e = new THREE.LineSegments(hexEdge, new THREE.LineBasicMaterial({ color: weak ? RED : '#4D5A82', transparent: true, opacity: weak ? 1 : .7 }));
+  m.add(e); m.position.set(x, y, 0); wall.add(m);
+  const d = Math.hypot(x, y);
+  tiles.push({ m, e, home: new THREE.Vector3(x, y, 0), dir: new THREE.Vector3(x, y, rand(-10, 30)).normalize(), spin: new THREE.Vector3(rand(-3, 3), rand(-3, 3), rand(-3, 3)), d, weak });
+}
+
+// ---------- stage 2: the internal network and the attack path
+const NET_Z0 = -200, NET_Z1 = -430;
+const nodes = [], nodeGeo = new THREE.OctahedronGeometry(1.1, 0);
+const netGroup = new THREE.Group(); scene.add(netGroup);
+for (let i = 0; i < (small ? 90 : 160); i++) {
+  const z = rand(NET_Z1 - 20, NET_Z0 + 10), a = rand(0, Math.PI * 2), rr = rand(14, 48);
+  const mat = new THREE.MeshBasicMaterial({ color: '#56638C' });
+  const m = new THREE.Mesh(nodeGeo, mat); m.position.set(Math.cos(a) * rr, Math.sin(a) * rr * .7, z);
+  m.scale.setScalar(rand(.6, 1.4)); netGroup.add(m); nodes.push(m);
+}
+// links between near nodes
+{ const seg = [];
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++)
+    if (nodes[i].position.distanceTo(nodes[j].position) < 22 && Math.random() < .45) seg.push(nodes[i].position, nodes[j].position);
+  const g = new THREE.BufferGeometry().setFromPoints(seg);
+  netGroup.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#2A3150', transparent: true, opacity: .55 }))); }
+// attack route: hops that light up in sequence
+const hops = [new THREE.Vector3(0, 0, WALL_Z - 20)];
+for (let i = 1; i <= 7; i++) hops.push(new THREE.Vector3(Math.sin(i * 1.7) * 16, Math.cos(i * 1.3) * 9, NET_Z0 - i * 30));
+const CROWN = new THREE.Vector3(0, 0, -470); hops.push(CROWN.clone());
+const hopMeshes = hops.slice(1, -1).map(p => { const m = new THREE.Mesh(new THREE.OctahedronGeometry(1.9, 0), new THREE.MeshBasicMaterial({ color: '#56638C' })); m.position.copy(p); scene.add(m); return m; });
+const routeCurve = new THREE.CatmullRomCurve3(hops);
+const routePts = routeCurve.getPoints(600);
+const routeGeo = new THREE.BufferGeometry().setFromPoints(routePts);
+const routeMat = new THREE.LineBasicMaterial({ color: RED });
+const route = new THREE.Line(routeGeo, routeMat); route.geometry.setDrawRange(0, 0); scene.add(route);
+// data packets along the route
+const packetN = 40, packetPos = new Float32Array(packetN * 3);
+const packetG = new THREE.BufferGeometry(); packetG.setAttribute('position', new THREE.BufferAttribute(packetPos, 3));
+const packets = new THREE.Points(packetG, new THREE.PointsMaterial({ size: 2.4, map: dot, color: '#FF8A94', transparent: true, depthWrite: false }));
+scene.add(packets);
+
+// ---------- stage 3: the crown
+const crown = new THREE.Group(); crown.position.copy(CROWN); scene.add(crown);
+const gem = new THREE.Mesh(new THREE.OctahedronGeometry(7, 0), new THREE.MeshBasicMaterial({ color: '#1A0508' }));
+gem.scale.set(1.5, 2.2, 1.5); crown.add(gem);
+const gemEdges = new THREE.LineSegments(new THREE.EdgesGeometry(gem.geometry), new THREE.LineBasicMaterial({ color: RED }));
+gemEdges.scale.copy(gem.scale).multiplyScalar(1.01); crown.add(gemEdges);
+const crownRings = [];
+for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(13 + i * 5, .08, 6, 160), new THREE.MeshBasicMaterial({ color: RED, transparent: true, opacity: .8 - i * .2 }));
+  r.rotation.set(rand(0, 3), rand(0, 3), 0); crown.add(r); crownRings.push(r); }
+// shockwave
+const shock = new THREE.Mesh(new THREE.RingGeometry(.9, 1, 128), new THREE.MeshBasicMaterial({ color: RED, transparent: true, opacity: 0, side: THREE.DoubleSide }));
+crown.add(shock);
+
+// ---------- camera path
+const camPts = [
+  new THREE.Vector3(0, 10, 112),   // orbit
+  new THREE.Vector3(6, 6, 70),
+  new THREE.Vector3(0, 0, -60),    // approach wall
+  new THREE.Vector3(0, 0, -128),   // at the weak tile
+  new THREE.Vector3(-4, 3, -185),  // inside
+  new THREE.Vector3(10, -4, -260),
+  new THREE.Vector3(-8, 6, -340),
+  new THREE.Vector3(6, 2, -410),
+  new THREE.Vector3(0, 8, -418),   // facing crown, outside the rings
+  new THREE.Vector3(30, 34, -405), // pull back over network
+  new THREE.Vector3(40, 70, -330)];
+const camCurve = new THREE.CatmullRomCurve3(camPts, false, 'centripetal');
+const look = new THREE.Vector3(), tmp = new THREE.Vector3();
+const lookAtFor = p => {
+  if (p < .12) return tmp.set(0, 0, 0);
+  if (p < .30) return tmp.set(0, 0, WALL_Z - 40);
+  if (p < .66) return routeCurve.getPointAt(Math.min(1, (p - .30) / .38 + .08));
+  return tmp.copy(CROWN);
+};
+
+// ---------- scroll + stages
+const stages = [...document.querySelectorAll('.stage')], hudDots = [...document.querySelectorAll('#hud div')];
+let target = 0, prog = 0;
+const readScroll = () => { const max = document.documentElement.scrollHeight - innerHeight; target = max > 0 ? scrollY / max : 0; };
+addEventListener('scroll', readScroll, { passive: true }); readScroll();
+window.__setProgress = v => { target = prog = v; };   // used to film the preview
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+const clock = new THREE.Clock();
+function frame() {
+  const t = clock.getElapsedTime();
+  prog += (target - prog) * (FILM ? 1 : .075);
+  const p = prog;
+
+  // camera
+  camera.position.copy(camCurve.getPointAt(Math.min(.999, p)));
+  look.lerp(lookAtFor(p), FILM ? 1 : .08); if (p < .02) look.set(0, 0, 0);
+  camera.lookAt(look);
+
+  // planet
+  planet.rotation.y = t * .05 + p * 2; ring.rotation.z = t * .2;
+  cityMat.opacity = 1 - smooth(.12, .22, p);
+
+  // wall shatter
+  const burst = smooth(.2, .32, p);
+  for (const T of tiles) {
+    const delay = T.weak ? 0 : T.d / 52 * .5;
+    const k = Math.max(0, (burst - delay * .5) / (1 - delay * .5));
+    T.m.position.copy(T.home).addScaledVector(T.dir, k * k * 120);
+    T.m.rotation.set(T.spin.x * k, T.spin.y * k, T.spin.z * k);
+    T.e.material.opacity = (T.weak ? 1 : .7) * (1 - k * .8);
+    if (T.weak) T.e.material.color.copy(RED).lerp(WHITE, (Math.sin(t * 6) + 1) * .25 * (1 - burst));
+  }
+
+  // route draws as the camera travels
+  const rp = smooth(.30, .66, p);
+  route.geometry.setDrawRange(0, Math.floor(rp * routePts.length));
+  hopMeshes.forEach((m, i) => { const lit = rp > (i + 1) / hops.length; m.material.color.copy(lit ? RED : new THREE.Color('#56638C')); m.rotation.y = t * (lit ? 2 : .3); m.scale.setScalar(lit ? 1.25 + Math.sin(t * 5 + i) * .12 : 1); });
+  for (let i = 0; i < packetN; i++) { const u = ((t * .08 + i / packetN) % 1) * rp; const q = routeCurve.getPointAt(u); packetPos.set([q.x, q.y, q.z], i * 3); }
+  packetG.attributes.position.needsUpdate = true;
+
+  // crown
+  const lift = smooth(.62, .72, p);
+  gem.rotation.y = gemEdges.rotation.y = t * .6;
+  crownRings.forEach((r, i) => { r.rotation.x += .004 * (i + 1); r.rotation.y += .006; });
+  const sw = (t * .6) % 1; shock.scale.setScalar(4 + sw * 50); shock.material.opacity = lift * (1 - sw) * .8; shock.lookAt(camera.position);
+
+  // blue team: everything cools from red to blue
+  const fix = smooth(.76, .88, p);
+  const accent = RED.clone().lerp(BLUE, fix);
+  routeMat.color.copy(accent); gemEdges.material.color.copy(accent);
+  crownRings.forEach(r => r.material.color.copy(accent)); shock.material.color.copy(accent);
+  hopMeshes.forEach(m => { if (m.material.color.equals(RED)) m.material.color.copy(accent); });
+  packets.material.color.copy(new THREE.Color('#FF8A94').lerp(new THREE.Color('#A9DBFF'), fix));
+  ring.material.color.copy(accent);
+  bloom.strength = 1.0 + lift * .6 - fix * .2;
+
+  // overlay
+  stages.forEach(s => s.classList.toggle('on', p >= +s.dataset.from && p < +s.dataset.to));
+  const st = p < .14 ? 0 : p < .34 ? 1 : p < .55 ? 2 : p < .73 ? 3 : 4;
+  hudDots.forEach((d, i) => d.classList.toggle('on', i === st));
+  document.getElementById('hint').style.opacity = p > .03 ? 0 : 1;
+
+  composer.render();
+  if (!FILM) requestAnimationFrame(frame);
+}
+window.__frame = frame;   // film mode steps frames by hand
+frame();
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+</script>
+</body>
+</html>

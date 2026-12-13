@@ -1,23 +1,11 @@
-<p align="center"><img src="./rpg/title.svg" width="100%" alt="Title screen: SANJAIY ANBALAGAN, Class: Red Team Lead. A pixel-art hooded rogue stands over a night skyline. Press start."/></p>
-
 <p align="center">
-  <img src="./rpg/player.svg" width="49%" alt="Player card: Sanjaiy, Red Team Lead, Offensive Security guild. Stats: recon, exploitation, lateral movement, evasion, reporting."/>
-  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/quests.svg" width="49%" alt="Quest log: main quest reach domain admin unseen, cleared; help the blue team lock it down, active. Side quests are my public repositories."/></a>
+  <a href="https://sanjaiy003.github.io/sanjaiy003/">
+    <img src="./breach.webp" width="100%" alt="Fly-through of a 3D breach: from orbit over a glowing network planet, through a hexagon firewall that shatters, along a red attack path node by node, to a crystal crown, then everything turns blue. Sanjaiy Anbalagan, red team lead." />
+  </a>
 </p>
 
-<p align="center"><img src="./rpg/inventory.svg" width="100%" alt="Inventory: Metasploit, Burp Suite, Nmap, BloodHound, Wireshark, Kali Linux, Python, JavaScript, HTML and CSS, Bash."/></p>
-
 <p align="center">
-  <img src="./rpg/stats.svg" width="49%" alt="Battle record: level and XP from this year's contributions, commits, pull requests, public repos, stars, streaks and top languages. Updated daily."/>
-  <img src="./rpg/achievements.svg" width="49%" alt="Achievements unlocked from real GitHub stats, with progress on locked ones."/>
+  <a href="https://sanjaiy003.github.io/sanjaiy003/"><img src="./docs/btn-enter.svg" height="60" alt="Enter the breach: 3D site, scroll to play" /></a>
+  &nbsp;
+  <a href="./archive/README.md"><img src="./docs/btn-archive.svg" height="60" alt="Past editions: five earlier designs" /></a>
 </p>
-
-<p align="center"><img src="./rpg/map.svg" width="100%" alt="World map: this year's contribution calendar drawn as pixel tiles."/></p>
-
-<p align="center">
-  <a href="https://github.com/sanjaiy003/Sanjaiy-portfolio"><img src="./rpg/btn-portfolio.svg" width="31%" alt="Portfolio"/></a>
-  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/btn-repos.svg" width="31%" alt="All quests"/></a>
-  <a href="https://github.com/sanjaiy003"><img src="./rpg/btn-follow.svg" width="31%" alt="Join party"/></a>
-</p>
-
-<p align="center"><img src="./rpg/footer.svg" width="100%" alt="Thanks for playing. Continue? Yes. Progress saved."/></p>
