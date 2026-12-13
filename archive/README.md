@@ -4,6 +4,7 @@ Every earlier design, kept exactly as it shipped.
 
 | Edition | Style |
 |---|---|
+| [v10 Monochrome particles](./v10-mono-particles/README.md) | Particle banner, dithered portrait, live particle relief |
 | [v9 Anime dashboard](./v9-anime-dashboard/README.md) | Banner, about-me table, view counter, stats, 3D calendar, graph, tool grid |
 | [v8 ASCII printout](./v8-ascii-printout/README.md) | Dot-matrix printout with a rotating ASCII globe and live activity page |
 | [v7 RPG+](./v7-rpg-plus/README.md) | RPG with living title, dialogue box, boss battle and skill tree |

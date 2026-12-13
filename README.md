@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./mono/banner.webp" width="100%" alt="A sphere of 26,000 white particles, the target network, breaks apart into a stream of dots that pours into a terminal window called BREACH.EXE: scope signed, recon ok, foothold ok, privesc ok, domain admin." />
+  <a href="https://sanjaiy003.github.io/sanjaiy003/"><img src="./mono/hero.webp" width="100%" alt="A dark silhouette with glowing white eyes and starlit hair reaches out a hand. A stream of particles in white, gold, pink and blue spirals through space in 3D, passing behind the hand and across the whole banner." /></a>
 </p>
 
 <h1 align="center">Hi 👋, I'm Sanjaiy</h1>
