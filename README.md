@@ -1,11 +1,23 @@
-<p align="center">
-  <img src="./archive/v2-blueprint/sheets/sheet-1-plan.svg" width="100%" alt="Blueprint of a fictional office. A red route runs from the street, through the lobby, office and IT closet, to the domain controller in the server room. Title block: Sanjaiy Anbalagan, red team lead. I break into organisations, with permission, so attackers can't." />
-</p>
+<p align="center"><img src="./rpg/title.svg" width="100%" alt="Title screen: SANJAIY ANBALAGAN, Class: Red Team Lead. A pixel-art hooded rogue stands over a night skyline. Press start."/></p>
 
 <p align="center">
-  <img src="./archive/v2-blueprint/sheets/sheet-2-method.svg" width="100%" alt="How an engagement runs: 1 Scope, 2 Get in, 3 Move, 4 Prove, 5 Fix, marked as the part that matters." />
+  <img src="./rpg/player.svg" width="49%" alt="Player card: Sanjaiy, Red Team Lead, Offensive Security guild. Stats: recon, exploitation, lateral movement, evasion, reporting."/>
+  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/quests.svg" width="49%" alt="Quest log: main quest reach domain admin unseen, cleared; help the blue team lock it down, active. Side quests are my public repositories."/></a>
 </p>
 
+<p align="center"><img src="./rpg/inventory.svg" width="100%" alt="Inventory: Metasploit, Burp Suite, Nmap, BloodHound, Wireshark, Kali Linux, Python, JavaScript, HTML and CSS, Bash."/></p>
+
 <p align="center">
-  <img src="./archive/v2-blueprint/sheets/sheet-3-kit.svg" width="100%" alt="Kit schedule of offensive tools." />
+  <img src="./rpg/stats.svg" width="49%" alt="Battle record: level and XP from this year's contributions, commits, pull requests, public repos, stars, streaks and top languages. Updated daily."/>
+  <img src="./rpg/achievements.svg" width="49%" alt="Achievements unlocked from real GitHub stats, with progress on locked ones."/>
 </p>
+
+<p align="center"><img src="./rpg/map.svg" width="100%" alt="World map: this year's contribution calendar drawn as pixel tiles."/></p>
+
+<p align="center">
+  <a href="https://github.com/sanjaiy003/Sanjaiy-portfolio"><img src="./rpg/btn-portfolio.svg" width="31%" alt="Portfolio"/></a>
+  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/btn-repos.svg" width="31%" alt="All quests"/></a>
+  <a href="https://github.com/sanjaiy003"><img src="./rpg/btn-follow.svg" width="31%" alt="Join party"/></a>
+</p>
+
+<p align="center"><img src="./rpg/footer.svg" width="100%" alt="Thanks for playing. Continue? Yes. Progress saved."/></p>
