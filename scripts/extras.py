@@ -100,24 +100,97 @@ css+=".hero{animation:hero %ss ease-in-out infinite}@keyframes hero{0%%,%.2f%%{t
 css+=".slash{opacity:0;animation:sl %ss steps(1) infinite}@keyframes sl{0%%{opacity:0}%.2f%%{opacity:1}%.2f%%{opacity:0}%.2f%%{opacity:1}%.2f%%{opacity:0}}"%(T,2*seg,2*seg+3,3*seg,3*seg+3)
 save('boss.svg',svg(W,H,''.join(b),css))
 
-# ---------- SKILL TREE ----------
-W,H=1000,300
+# ---------- SKILL TREE (three-branch talent tree with a roaming cursor and tooltip) ----------
+import textwrap
+IC={
+'eye':["..........","...WWWW...",".WW....WW.","W..BBBB..W","W.BBDDBB.W","W.BBDDBB.W","W..BBBB..W",".WW....WW.","...WWWW...",".........."],
+'radar':["..GGGGGG..",".G......G.","G..GGGG..G","G.G....G.G","G.G.WW.G.G","G.G.WWGG.G","G.G....G.G","G..GGGG..G",".G......G.","..GGGGGG.."],
+'web':["W...W...W.",".W..W..W..","..WWWWW...","WWW.W.WWWW","..W.W.W...","..WWWWW...",".W..W..W..","W...W...W.","....W.....",".........."],
+'map':["YYYYYYYYYY","Y..Y..R..Y","Y.Y..R.R.Y","YY..Y..R.Y","Y..Y..R..Y","Y.Y..R...Y","YY..RRR..Y","Y..Y.R...Y","Y.Y......Y","YYYYYYYYYY"],
+'hook':["....WW....","....W.....","....W.....","....W.....","....W.....","....W...W.","....W..WW.",".W..W...W.",".WW.W..W..","..WWWWW..."],
+'sword':["........WW","......WWW.",".....WWW..","....WWW...","Y..WWW....",".YYWW.....","..YY......",".BYY......","BB..Y.....","B........."],
+'up':["....RR....","...RRRR...","..RRRRRR..",".RR.RR.RR.","....RR....","....RR....","....RR....","..YYYYYY..","..Y....Y..","..YYYYYY.."],
+'crown':["..........","..........","Y...Y...Y.","YY.YYY.YY.","YYYYYYYYY.","YRYYBYYRY.","YYYYYYYYY.","YYYYYYYYY.","..........",".........."],
+'ghost':["...WWWW...","..WWWWWW..",".WWWWWWWW.",".WWDWWDWW.",".WWDWWDWW.",".WWWWWWWW.",".WWWWWWWW.",".WWWWWWWW.",".W.WW.WW.W",".W..W..W.."],
+'hop':["..........","...B......","...BB.....","BBBBBB....","...BB.....","...B..B...","......BB..","...BBBBBB.","......BB..","......B..."],
+'key':["..YYY.....",".Y...Y....",".Y...Y....",".Y...Y....","..YYY.....","...Y......","...Y......","...YYY....","...Y......","...YY....."],
+'scroll':["WWWWWWWW..","W......WW.",".W.YYY..W.",".W......W.",".W.YYYY.W.",".W......W.",".W.YY...W.",".W......W.","WW.....W..",".WWWWWWW.."]}
+IPAL={'W':'#F1E4CC','Y':C['gold'],'B':C['blue'],'R':C['red'],'G':C['green'],'D':C['ink']}
+def icon(name,x,y,px):
+    o=''
+    for j,row in enumerate(IC[name]):
+        for i,ch in enumerate(row):
+            if ch!='.': o+=f'<rect x="{x+i*px}" y="{y+j*px}" width="{px}" height="{px}" fill="{IPAL[ch]}"/>'
+    return o
+BR=[('RECON',C['blue'],[('eye','OSINT','3/3','Reads a company like an open book: staff, emails, tech stack.'),
+                        ('radar','Port Scanning','3/3','Finds every open door on the perimeter.'),
+                        ('web','Web Enumeration','3/3','Maps forgotten subdomains, admin panels and APIs.'),
+                        ('map','Surface Map','1/1','Sees the whole target at once. Weak tiles glow.')]),
+    ('OFFENSE',C['red'],[('hook','Phishing','3/3','One convincing email. One click. One foothold.'),
+                         ('sword','Exploitation','3/3','Turns a vulnerability into a working shell.'),
+                         ('up','Priv. Escalation','3/3','From user to SYSTEM before the coffee cools.'),
+                         ('crown','Domain Admin','1/1','Holds the keys to the whole kingdom.')]),
+    ('TRADECRAFT',C['gold'],[('ghost','Evasion','3/3','Moves without tripping a single alarm.'),
+                             ('hop','Lateral Movement','3/3','Hops host to host through trust nobody audits.'),
+                             ('key','Persistence','3/3','Stays in, quietly, as long as the scope allows.'),
+                             ('scroll','The Report','1/1','Turns every step into a fix. The blue team levels up.')])]
+W,H=1000,440
+CX=[110,300,490]; TY=[118,200,282,370]
 b=[window(4,12,W-8,H-16,'SKILL TREE')]
-N={'recon':(90,150,'Recon'),'phish':(250,95,'Phishing'),'web':(250,205,'Web exploits'),'access':(420,150,'Initial access'),
-   'priv':(590,150,'Priv. escalation'),'lat':(750,95,'Lateral movement'),'pers':(750,205,'Persistence'),'da':(905,150,'Domain admin')}
-E=[('recon','phish'),('recon','web'),('phish','access'),('web','access'),('access','priv'),('priv','lat'),('priv','pers'),('lat','da'),('pers','da')]
-for a,c in E:
-    x1,y1,_=N[a]; x2,y2,_=N[c]; xm=(x1+x2)//2
-    d=f'M{x1} {y1} H{xm} V{y2} H{x2}'
-    b.append(f'<path d="{d}" fill="none" stroke="{C["ink"]}" stroke-width="8"/><path d="{d}" fill="none" stroke="{C["red"]}" stroke-width="4" class="wire"/>')
-for k,(x,y,lab) in N.items():
-    big=k=='da'
-    s=24 if big else 18
-    b.append(f'<rect x="{x-s}" y="{y-s}" width="{2*s}" height="{2*s}" fill="{C["ink"]}" transform="rotate(45 {x} {y})"/>')
-    b.append(f'<rect x="{x-s+4}" y="{y-s+4}" width="{2*s-8}" height="{2*s-8}" fill="{C["gold"] if big else "#3B1426"}" stroke="{C["gold"]}" stroke-width="3" transform="rotate(45 {x} {y})" class="{"crown" if big else ""}"/>')
-    b.append(f'<rect x="{x-4}" y="{y-4}" width="8" height="8" fill="{C["ink"] if big else C["gold"]}"/>')
-    ty=y+(46 if y>=150 else -30)
-    b.append(f'<text x="{x}" y="{ty}" text-anchor="middle" font-size="15" class="{"gold b" if big else ""}">{lab}</text>')
-
-css=".wire{stroke-dasharray:6 6;animation:flow .8s linear infinite}@keyframes flow{to{stroke-dashoffset:-12}}.crown{animation:tw 1.2s steps(2) infinite}@keyframes tw{50%{opacity:.55}}"
+b.append(f'<text x="34" y="54" font-size="14" class="dim">Class: <tspan class="b" style="fill:{C["text"]}">Red Team Lead</tspan></text>')
+b.append(f'<text x="646" y="54" text-anchor="end" font-size="14" class="dim">Points spent <tspan class="gold b">30 / 30</tspan></text>')
+links=[]
+# wires first, under the slots
+for c,(bn,bc,sk) in enumerate(BR):
+    x=CX[c]
+    b.append(f'<text x="{x}" y="84" text-anchor="middle" font-size="13" class="h" style="fill:{bc}">{bn}</text>')
+    for t in range(3):
+        y0=TY[t]+28; y1=TY[t+1]-(34 if t==2 else 28)
+        b.append(f'<rect x="{x-4}" y="{y0}" width="8" height="{y1-y0}" fill="{C["ink"]}"/><rect x="{x-2}" y="{y0}" width="4" height="{y1-y0}" fill="{bc}" opacity=".45"/>')
+        b.append(f'<rect x="{x-2}" y="{y0}" width="4" height="10" fill="#fff" class="pulse" style="--d:{y1-y0-10}px;animation-delay:{(c*3+t)*.27:.2f}s"/>')
+# cross links: scanning feeds exploitation, privesc feeds persistence
+for (c0,t0),(c1,t1) in (((0,1),(1,1)),((1,2),(2,2))):
+    y=TY[t0]+21; x0=CX[c0]+30; x1=CX[c1]-30
+    b.append(f'<rect x="{x0}" y="{y-4}" width="{x1-x0}" height="8" fill="{C["ink"]}"/><rect x="{x0}" y="{y-2}" width="{x1-x0}" height="4" fill="{C["dim"]}" opacity=".5"/>')
+    b.append(f'<rect x="{x0}" y="{y-2}" width="10" height="4" fill="#fff" class="pulseh" style="--d:{x1-x0-10}px"/>')
+# skill slots
+order=[]
+for c,(bn,bc,sk) in enumerate(BR):
+    for t,(ic,name,rank,desc) in enumerate(sk):
+        cap=t==3; s_=34 if cap else 28; x=CX[c]; y=TY[t]
+        if cap: b.append(f'<rect x="{x-s_-6}" y="{y-s_-6}" width="{2*s_+12}" height="{2*s_+12}" fill="{bc}" opacity=".18" class="glow"/>')
+        b.append(f'<rect x="{x-s_}" y="{y-s_}" width="{2*s_}" height="{2*s_}" fill="{C["ink"]}"/>')
+        b.append(f'<rect x="{x-s_+3}" y="{y-s_+3}" width="{2*s_-6}" height="{2*s_-6}" fill="#24101C" stroke="{bc}" stroke-width="{3 if cap else 2}"/>')
+        px=5 if cap else 4
+        b.append(icon(ic,x-5*px,y-5*px,px))
+        b.append(f'<rect x="{x+s_-24}" y="{y+s_-12}" width="26" height="15" fill="{C["ink"]}"/><text x="{x+s_-11}" y="{y+s_}" text-anchor="middle" font-size="11" class="gold">{rank}</text>')
+        b.append(f'<text x="{x+s_+10}" y="{y+5}" font-size="13">{name}</text>')
+        order.append((c,t,x,y,s_,ic,name,rank,desc,bn,bc))
+# roaming cursor and tooltip, one segment per skill
+n=len(order); seg=100/n; T=n*1.6
+TX=672
+b.append(f'<rect x="{TX-8}" y="70" width="{W-TX-24}" height="{H-96}" fill="{C["ink"]}"/><rect x="{TX-4}" y="74" width="{W-TX-32}" height="{H-104}" fill="#1B0A14" stroke="{C["inner"]}" stroke-width="2"/>')
+for k,(c,t,x,y,s_,ic,name,rank,desc,bn,bc) in enumerate(order):
+    g=f'<g class="sel s{k}">'
+    e=s_+6; L=12
+    for sx,sy in ((-1,-1),(1,-1),(-1,1),(1,1)):
+        cx_,cy_=x+sx*e,y+sy*e
+        g+=f'<rect x="{min(cx_,cx_-sx*L)}" y="{cy_-2 if sy<0 else cy_-2}" width="{L}" height="4" fill="#fff"/><rect x="{cx_-2}" y="{min(cy_,cy_-sy*L)}" width="4" height="{L}" fill="#fff"/>'
+    # tooltip
+    g+=f'<rect x="{TX+10}" y="90" width="64" height="64" fill="{C["ink"]}"/><rect x="{TX+13}" y="93" width="58" height="58" fill="#24101C" stroke="{bc}" stroke-width="2"/>'+icon(ic,TX+17,97,5)
+    full={'Surface Map':'Attack Surface Map','Priv. Escalation':'Privilege Escalation'}.get(name,name)
+    g+=f'<text x="{TX+88}" y="112" font-size="{15 if len(full)>16 else 17}" class="b gold">{full}</text>'
+    g+=f'<text x="{TX+88}" y="134" font-size="12" class="h" style="fill:{bc}">{bn}</text><text x="{TX+88}" y="152" font-size="13" class="dim">Rank {rank}</text>'
+    pips=int(rank[0]); tot=int(rank[2])
+    for p_ in range(tot): g+=f'<rect x="{TX+150+p_*14}" y="142" width="10" height="10" fill="{C["gold"] if p_<pips else "#3A2533"}"/>'
+    for j,l in enumerate(textwrap.wrap(desc,32)):
+        g+=f'<text x="{TX+12}" y="{190+j*22}" font-size="15">{l}</text>'
+    g+=f'<text x="{TX+12}" y="{H-58}" font-size="12" class="dim">{"Capstone. Mastered." if t==3 else "Unlocked. Maxed."}</text>'
+    g+='</g>'
+    b.append(g)
+css=(".pulse{animation:pv 1.6s linear infinite}@keyframes pv{from{transform:translateY(0)}to{transform:translateY(var(--d))}}"
+     ".pulseh{animation:ph 1.4s linear infinite}@keyframes ph{from{transform:translateX(0)}to{transform:translateX(var(--d))}}"
+     ".glow{animation:tw 1.2s steps(2) infinite}@keyframes tw{50%{opacity:.05}}"
+     f".sel{{opacity:0;animation:sel {T:.1f}s steps(1) infinite}}"+''.join(f".s{k}{{animation-delay:{k*1.6:.1f}s}}" for k in range(n))+
+     f"@keyframes sel{{0%{{opacity:1}}{seg:.3f}%,100%{{opacity:0}}}}")
 save('skilltree.svg',svg(W,H,''.join(b),css))

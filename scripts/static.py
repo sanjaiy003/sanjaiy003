@@ -27,10 +27,14 @@ b.append(f'<text x="34" y="86" font-size="17" class="b">Reach domain admin unsee
 b.append(f'<text x="34" y="110" font-size="17" class="b">Help the blue team lock it down</text><text x="456" y="110" text-anchor="end" font-size="14" class="gold blink">ACTIVE</text>')
 b.append(f'<rect x="34" y="128" width="422" height="2" fill="{C["inner"]}"/>')
 b.append(f'<text x="34" y="156" font-size="15" class="gold h">◆ SIDE QUESTS</text>')
-quests=[('Sanjaiy-portfolio','Build my personal portfolio'),('iconic-salon','Launch a salon website'),('Chez-Renata','Serve a restaurant site'),('Lydian-js-site','Ship a JavaScript site'),('The-Rebel-Site','Raise The Rebel Site')]
-for i,(r,d) in enumerate(quests):
-    y=184+i*42
-    b.append(f'<text x="34" y="{y}" font-size="16" class="b">{r}</text><text x="34" y="{y+19}" font-size="14" class="dim">{d}</text><text x="456" y="{y+8}" text-anchor="end" font-size="14" class="grn">✓</text>')
+quests=[('nil','Wipe drives so nothing comes back',True),('Sanjaiy-portfolio','Build my personal portfolio',False),('iconic-salon','Launch a salon website',False),
+        ('Chez-Renata','Serve a restaurant site',False),('Lydian-js-site','Ship a JavaScript site',False),('The-Rebel-Site','Raise The Rebel Site',False)]
+for i,(r,d,active) in enumerate(quests):
+    y=180+i*37
+    if active:
+        b.append(f'<rect x="28" y="{y-17}" width="434" height="36" fill="#3A1426" stroke="{C["gold"]}" stroke-width="1"/>')
+    b.append(f'<text x="34" y="{y}" font-size="16" class="b{" gold" if active else ""}">{r}</text><text x="34" y="{y+16}" font-size="13" class="dim">{d}</text>')
+    b.append(f'<text x="456" y="{y+7}" text-anchor="end" font-size="13" class="gold blink">ACTIVE</text>' if active else f'<text x="456" y="{y+7}" text-anchor="end" font-size="14" class="grn">✓</text>')
 save('quests.svg',svg(W,H,''.join(b)))
 # ---------- INVENTORY ----------
 ICONS={
