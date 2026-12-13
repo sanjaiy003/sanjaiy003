@@ -5,13 +5,13 @@ from rpg import *
 USER=os.environ.get('PROFILE_USER','sanjaiy003')
 OUT=os.path.join(HERE,'..','rpg')
 Q="""query($u:String!){user(login:$u){followers{totalCount}
-contributionsCollection{totalCommitContributions totalPullRequestContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount weekday}}}}
+contributionsCollection{contributionYears totalCommitContributions totalPullRequestContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount weekday}}}}
 repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100,isFork:false){totalCount nodes{stargazerCount languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}}}"""
 def fetch():
     if os.environ.get('SAMPLE'):
         r=random.Random(1); start=datetime.date(2025,12,14)
         weeks=[[{'date':str(start+datetime.timedelta(w*7+d)),'contributionCount':max(0,int(r.gauss(1,3))),'weekday':d} for d in range(7)] for w in range(53)]
-        return dict(followers=2,commits=180,prs=6,total=sum(d['contributionCount'] for w in weeks for d in w),weeks=weeks,repos=8,stars=3,
+        return dict(lifetime=900,since=2021,followers=2,commits=180,prs=6,total=sum(d['contributionCount'] for w in weeks for d in w),weeks=weeks,repos=8,stars=3,
                     langs=[('HTML',40000,'#e34c26'),('Python',30000,'#3572A5'),('CSS',22000,'#563d7c'),('JavaScript',18000,'#f1e05a')])
     req=urllib.request.Request('https://api.github.com/graphql',data=json.dumps({'query':Q,'variables':{'u':USER}}).encode(),
         headers={'Authorization':'bearer '+os.environ['GITHUB_TOKEN'],'Content-Type':'application/json'})
@@ -20,7 +20,13 @@ def fetch():
     for n in u['repositories']['nodes']:
         for e in n['languages']['edges']:
             k=e['node']['name']; langs.setdefault(k,[0,e['node']['color'] or '#999']); langs[k][0]+=e['size']
-    return dict(followers=u['followers']['totalCount'],commits=cc['totalCommitContributions'],prs=cc['totalPullRequestContributions'],
+    yrs=cc['contributionYears']
+    yq='query($u:String!){user(login:$u){'+' '.join(f'y{y}:contributionsCollection(from:"{y}-01-01T00:00:00Z",to:"{y}-12-31T23:59:59Z"){{contributionCalendar{{totalContributions}}}}' for y in yrs)+'}}'
+    req=urllib.request.Request('https://api.github.com/graphql',data=json.dumps({'query':yq,'variables':{'u':USER}}).encode(),
+        headers={'Authorization':'bearer '+os.environ['GITHUB_TOKEN'],'Content-Type':'application/json'})
+    yu=json.load(urllib.request.urlopen(req))['data']['user']
+    lifetime=sum(v['contributionCalendar']['totalContributions'] for v in yu.values())
+    return dict(lifetime=lifetime,since=min(yrs) if yrs else datetime.date.today().year,followers=u['followers']['totalCount'],commits=cc['totalCommitContributions'],prs=cc['totalPullRequestContributions'],
                 total=cc['contributionCalendar']['totalContributions'],weeks=[w['contributionDays'] for w in cc['contributionCalendar']['weeks']],
                 repos=u['repositories']['totalCount'],stars=sum(n['stargazerCount'] for n in u['repositories']['nodes']),
                 langs=sorted(((k,v[0],v[1]) for k,v in langs.items()),key=lambda t:-t[1]))
@@ -35,13 +41,12 @@ def streaks(days):
     return cur,best
 def main():
     s=fetch(); days=[d for w in s['weeks'] for d in w]; cur,best=streaks(days)
-    level=1+s['total']//25
+    level=1+s['lifetime']//20; into=s['lifetime']%20
     # ----- Battle record
     W,H=490,420
     b=[window(4,12,W-8,H-16,'BATTLE RECORD')]
     b.append(f'<text x="34" y="66" font-size="15" class="dim">Level</text><text x="34" y="100" font-size="36" class="h gold">{level}</text>')
-    nxt=25-(s["total"]%25)
-    b.append(f'<text x="120" y="66" font-size="15" class="dim">XP  {s["total"]} contributions this year</text>'+bar(120,80,330,(s['total']%25)/25,C['green'],12)+f'<text x="120" y="116" font-size="13" class="dim">{nxt} XP to level {level+1}</text>')
+    b.append(f'<text x="120" y="66" font-size="15" class="dim">XP  {s["lifetime"]} lifetime contributions</text>'+bar(120,80,330,into/20,C['green'],12)+f'<text x="120" y="116" font-size="13" class="dim">{20-into} XP to level {level+1}  •  adventuring since {s["since"]}</text>')
     tiles=[('Commits',s['commits']),('Pull requests',s['prs']),('Public repos',s['repos']),('Stars',s['stars']),('Streak',f'{cur} days'),('Best streak',f'{best} days')]
     for i,(k,v) in enumerate(tiles):
         x=34+(i%2)*215; y=140+(i//2)*58
@@ -62,7 +67,7 @@ def main():
     b=[window(4,12,W-8,H-16,'ACHIEVEMENTS')]
     nl=len(s['langs'])
     A=[('First Quest','1 public repo',s['repos'],1),('Web Smith','5 public repos',s['repos'],5),
-       ('Polyglot','4 languages used',nl,4),('Century','100 contributions',s['total'],100),
+       ('Polyglot','4 languages used',nl,4),('Century','100 lifetime contributions',s['lifetime'],100),
        ('Iron Will','7-day streak',best,7),('Marathon','30-day streak',best,30),
        ('Star Collector','10 stars earned',s['stars'],10),('Party Leader','10 followers',s['followers'],10)]
     TROPHY=["YYYYYYYY","YWYYYYYY","YWYYYYYY",".YYYYYY.","..YYYY..","...YY...","..YYYY..",".YYYYYY."]
