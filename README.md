@@ -1,7 +1,23 @@
-<p align="center">
-  <img src="./art/splash.svg" width="100%" alt="Manga splash page. A hooded operator with glowing red eyes stands before a red sumi-e brush circle. Title: SANJAIY ANBALAGAN, with サンジャイ above. Red team lead. I'm the attacker your company hires first. Brush kanji down the side read 侵入者, intruder." />
-</p>
+<p align="center"><img src="./rpg/title.svg" width="100%" alt="Title screen: SANJAIY ANBALAGAN, Class: Red Team Lead. A pixel-art hooded rogue stands over a night skyline. Press start."/></p>
 
 <p align="center">
-  <img src="./art/file.svg" width="100%" alt="Character file. Ability chart (能力値) across recon, phishing, Active Directory, web apps, evasion and reporting. Signature techniques (必殺技): Silent Recon, Phantom Entry, Shadow Step, Crown Theft. Quote: Every wall has a door. I knock where nobody is watching." />
+  <img src="./rpg/player.svg" width="49%" alt="Player card: Sanjaiy, Red Team Lead, Offensive Security guild. Stats: recon, exploitation, lateral movement, evasion, reporting."/>
+  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/quests.svg" width="49%" alt="Quest log: main quest reach domain admin unseen, cleared; help the blue team lock it down, active. Side quests are my public repositories."/></a>
 </p>
+
+<p align="center"><img src="./rpg/inventory.svg" width="100%" alt="Inventory: Metasploit, Burp Suite, Nmap, BloodHound, Wireshark, Kali Linux, Python, JavaScript, HTML and CSS, Bash."/></p>
+
+<p align="center">
+  <img src="./rpg/stats.svg" width="49%" alt="Battle record: level and XP from this year's contributions, commits, pull requests, public repos, stars, streaks and top languages. Updated daily."/>
+  <img src="./rpg/achievements.svg" width="49%" alt="Achievements unlocked from real GitHub stats, with progress on locked ones."/>
+</p>
+
+<p align="center"><img src="./rpg/map.svg" width="100%" alt="World map: this year's contribution calendar drawn as pixel tiles."/></p>
+
+<p align="center">
+  <a href="https://github.com/sanjaiy003/Sanjaiy-portfolio"><img src="./rpg/btn-portfolio.svg" alt="Portfolio"/></a>
+  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/btn-repos.svg" alt="All quests"/></a>
+  <a href="https://github.com/sanjaiy003"><img src="./rpg/btn-follow.svg" alt="Join party"/></a>
+</p>
+
+<p align="center"><img src="./rpg/footer.svg" width="100%" alt="Thanks for playing. Continue? Yes. Progress saved."/></p>
