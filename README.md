@@ -1,29 +1,3 @@
-<p align="center"><img src="./rpg/title.svg" width="100%" alt="Title screen: SANJAIY ANBALAGAN, Class: Red Team Lead. A pixel-art hooded rogue stands over a night skyline. Press start."/></p>
+<p align="center"><img src="./print/p1-hero.svg" width="100%" alt="A dot-matrix printout on green-bar paper. SANJAIY ANBALAGAN in large ASCII lettering. An ASCII globe of a target network rotates, with my attack path marked in red ink. Subject: Sanjaiy Anbalagan, red team lead, adversary emulation. Authorized targets only."/><img src="./print/p2-file.svg" width="100%" alt="Section 1, operator file: handle, name, role, discipline, terrain, motto, and rule number one: authorized targets only. An ASCII padlock, open and logged."/><img src="./print/p3-log.svg" width="100%" alt="Section 2, engagement log of a sample run against a fictional target: recon, phish, access, privilege escalation, lateral movement, domain admin in 5 hours 20 minutes, report, and a retest that is blocked."/><img src="./print/p4-arsenal.svg" width="100%" alt="Section 3, arsenal: Nmap, Amass, Burp Suite, ffuf, BloodHound, Impacket, Rubeus, Metasploit, Sliver, Wireshark, Kali Linux, Python, Bash, JavaScript, HTML, CSS, MITRE ATT&CK."/><img src="./print/p5-live.svg" width="100%" alt="Section 4, field activity: this year's GitHub contributions printed as an ASCII calendar, with contribution, commit, repo and streak counts and top languages. Reprinted daily."/><img src="./print/p6-end.svg" width="100%" alt="End of report. Want your network printed out like this? Find me on GitHub. Bring a scope and a signed authorization."/></p>
 
-<p align="center"><img src="./rpg/dialogue.svg" width="100%" alt="Dialogue box. Sanjaiy: Every network has a door that nobody is watching. I find it first, then help you lock it for good."/></p>
-
-<p align="center">
-  <img src="./rpg/player.svg" width="49%" alt="Player card: Sanjaiy, Red Team Lead, Offensive Security guild. Stats: recon, exploitation, lateral movement, evasion, reporting."/>
-  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/quests.svg" width="49%" alt="Quest log: main quest reach domain admin unseen, cleared; help the blue team lock it down, active. Side quests are my public repositories."/></a>
-</p>
-
-<p align="center"><img src="./rpg/boss.svg" width="100%" alt="Boss battle: Sanjaiy fights a firewall monster. Recon, Phantom Phish, privilege escalation, the firewall faints, domain admin obtained, the report levels up the blue team."/></p>
-
-<p align="center"><img src="./rpg/skilltree.svg" width="100%" alt="Skill tree: recon, phishing and web exploits, initial access, privilege escalation, lateral movement and persistence, domain admin. All unlocked."/></p>
-
-<p align="center"><img src="./rpg/inventory.svg" width="100%" alt="Inventory: Metasploit, Burp Suite, Nmap, BloodHound, Wireshark, Kali Linux, Python, JavaScript, HTML and CSS, Bash."/></p>
-
-<p align="center">
-  <img src="./rpg/stats.svg" width="49%" alt="Battle record: level and XP from this year's contributions, commits, pull requests, public repos, stars, streaks and top languages. Updated daily."/>
-  <img src="./rpg/achievements.svg" width="49%" alt="Achievements unlocked from real GitHub stats, with progress on locked ones."/>
-</p>
-
-<p align="center"><img src="./rpg/map.svg" width="100%" alt="World map: this year's contribution calendar drawn as pixel tiles."/></p>
-
-<p align="center">
-  <a href="https://github.com/sanjaiy003/Sanjaiy-portfolio"><img src="./rpg/btn-portfolio.svg" width="31%" alt="Portfolio"/></a>
-  <a href="https://github.com/sanjaiy003?tab=repositories"><img src="./rpg/btn-repos.svg" width="31%" alt="All quests"/></a>
-  <a href="https://github.com/sanjaiy003"><img src="./rpg/btn-follow.svg" width="31%" alt="Join party"/></a>
-</p>
-
-<p align="center"><img src="./rpg/footer.svg" width="100%" alt="Thanks for playing. Continue? Yes. Progress saved."/></p>
+<p align="center"><sub><a href="./archive/README.md">Past editions</a></sub></p>

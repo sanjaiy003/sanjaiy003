@@ -4,6 +4,7 @@ Every earlier design, kept exactly as it shipped.
 
 | Edition | Style |
 |---|---|
+| [v7 RPG+](./v7-rpg-plus/README.md) | RPG with living title, dialogue box, boss battle and skill tree |
 | [v6 3D breach](./v6-3d/README.md) | Scroll-driven 3D website with a filmed hero |
 | [v5 RPG](./v5-rpg/README.md) | Pixel-art game UI with a live battle record, achievements and world map |
 | [v4 Manga splash](./v4-manga-splash/README.md) | Hooded operator, brush circle, character file |
